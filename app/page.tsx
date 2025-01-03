@@ -10,10 +10,15 @@
  const Home = () => {
     const { append, isLoading, messages, input, handleInputChange, handleSubmit } = useChat()
 
-    const noMessages = false
+    const noMessages = !messages  || messages.length === 0 // no messages/false
 
-     const handlePrompt = () => {
-
+     const handlePrompt = ( promptText ) => {
+        const msg: Message = {
+            id:crypto.randomUUID(),
+            content: promptText,
+            role:"user"
+        }
+        append(msg)
      }
  return (
      <main>
